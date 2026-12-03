@@ -1,0 +1,66 @@
+[
+  {
+    "ts": "2026-12-01T10:00:00",
+    "player": "maxium",
+    "event": "session_start",
+    "match_id": "m1"
+  },
+  {
+    "ts": "2026-12-01T10:00:05",
+    "player": "ghost",
+    "event": "session_start",
+    "match_id": "m1"
+  },
+  {
+    "ts": "2026-12-01T10:01:00",
+    "player": "maxium",
+    "event": "kill",
+    "match_id": "m1",
+    "value": 1
+  },
+  {
+    "ts": "2026-12-01T10:02:00",
+    "player": "maxium",
+    "event": "kill",
+    "match_id": "m1",
+    "value": 1
+  },
+  {
+    "ts": "2026-12-01T10:02:30",
+    "player": "ghost",
+    "event": "kill",
+    "match_id": "m1",
+    "value": 1
+  },
+  {
+    "ts": "2026-12-01T10:03:00",
+    "player": "maxium",
+    "event": "death",
+    "match_id": "m1",
+    "value": 1
+  },
+  {
+    "ts": "2026-12-01T10:30:00",
+    "player": "maxium",
+    "event": "session_end",
+    "match_id": "m1"
+  },
+  {
+    "ts": "2026-12-01T10:40:00",
+    "player": "ghost",
+    "event": "session_end",
+    "match_id": "m1"
+  },
+  {
+    "ts": "2026-12-01T10:41:00",
+    "player": "maxium",
+    "event": "win",
+    "match_id": "m1"
+  },
+  {
+    "ts": "2026-12-01T10:41:00",
+    "player": "ghost",
+    "event": "lose",
+    "match_id": "m1"
+  }
+]
