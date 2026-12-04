@@ -37,3 +37,19 @@ def test_load_log_rejects_dict(tmp_path):
     p.write_text(json.dumps({"events": []}), encoding="utf-8")
     with pytest.raises(LogFormatError):
         load_log(str(p))
+
+
+def test_load_log_csv(tmp_path):
+    p = tmp_path / "log.csv"
+    p.write_text("ts,player,event,match_id,value\nt1,alice,kill,m1,2\nt2,alice,win,m1,\n", encoding="utf-8")
+    events = load_log(str(p))
+    assert len(events) == 2
+    assert events[0].value == 2
+    assert events[1].value == 0
+
+
+def test_load_log_csv_missing_column(tmp_path):
+    p = tmp_path / "log.csv"
+    p.write_text("ts,player,event\nt1,alice,kill\n", encoding="utf-8")
+    with pytest.raises(LogFormatError):
+        load_log(str(p))
