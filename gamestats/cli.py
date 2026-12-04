@@ -1,17 +1,18 @@
-"""Командный интерфейс: python -m gamestats <файл_лога> [--top N]"""
+"""Командный интерфейс: python -m gamestats <файл_лога> [--top N] [--report ПУТЬ]"""
 
 import argparse
-import json
 import sys
 
 from gamestats.parser import LogFormatError, load_log
+from gamestats.report import save_report
 from gamestats.stats import average_session_seconds, top_players_by_kills, winrate_by_player
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="gamestats", description="Метрики по логам игровых сессий")
-    parser.add_argument("log", help="путь к JSON-файлу с событиями матча")
+    parser.add_argument("log", help="путь к JSON- или CSV-файлу с событиями матча")
     parser.add_argument("--top", type=int, default=5, help="сколько игроков показать в топе")
+    parser.add_argument("--report", help="путь для сохранения отчёта в Markdown")
     args = parser.parse_args(argv)
 
     try:
@@ -34,6 +35,10 @@ def main(argv: list[str] | None = None) -> int:
     avg = average_session_seconds(events)
     if avg is not None:
         print(f"== Средняя длительность сессии: {avg / 60:.1f} мин ==")
+
+    if args.report:
+        save_report(args.report, events, args.top)
+        print(f"== Отчёт сохранён: {args.report} ==")
     return 0
 
 
