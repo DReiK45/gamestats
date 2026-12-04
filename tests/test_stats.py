@@ -1,5 +1,5 @@
 from gamestats.parser import Event
-from gamestats.stats import average_session_seconds, top_players_by_kills, winrate_by_player
+from gamestats.stats import average_session_seconds, compare_cohorts, top_players_by_kills, winrate_by_player
 
 
 def make(player, event, value=0, match_id="m1"):
@@ -30,3 +30,17 @@ def test_average_session_seconds():
 def test_average_session_ignores_unclosed():
     events = [make("a", "session_start"), make("a", "kill")]
     assert average_session_seconds(events) is None
+
+
+def test_compare_cohorts():
+    events = [make("a", "win", match_id="m1"), make("b", "lose", match_id="m1"),
+              make("a", "win", match_id="m2"), make("a", "lose", match_id="m3")]
+    wr_a, wr_b = compare_cohorts(events, ["m1"], ["m2", "m3"])
+    assert wr_a == 0.5
+    assert wr_b == 0.5
+
+
+def test_compare_cohorts_empty():
+    events = [make("a", "kill")]
+    wr_a, wr_b = compare_cohorts(events, ["m1"], ["m2"])
+    assert wr_a is None and wr_b is None

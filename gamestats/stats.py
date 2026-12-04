@@ -1,6 +1,7 @@
 """Агрегация метрик по списку событий."""
 
 from collections import Counter, defaultdict
+from datetime import datetime
 
 from gamestats.parser import Event
 
@@ -33,8 +34,6 @@ def average_session_seconds(events: list[Event]) -> float | None:
     Сессия = пара session_start ... session_end у одного игрока.
     Незакрытые сессии игнорируются.
     """
-    from datetime import datetime
-
     starts: dict[tuple[str, str], str] = defaultdict(dict)  # match_id -> player -> ts
     durations: list[float] = []
     for e in events:
@@ -46,3 +45,20 @@ def average_session_seconds(events: list[Event]) -> float | None:
             t1 = datetime.fromisoformat(e.ts)
             durations.append((t1 - t0).total_seconds())
     return sum(durations) / len(durations) if durations else None
+
+
+def compare_cohorts(events: list[Event], cohort_a, cohort_b) -> tuple[float | None, float | None]:
+    """Сравнивает винрейт двух когорт матчей (простейший A/B).
+
+    cohort_a и cohort_b — коллекции идентификаторов матчей.
+    Винрейт когорты: доля событий "win" среди финальных (win/lose) её матчей.
+    Если финальных событий нет, возвращает None для этой когорты.
+    """
+    cohort_a, cohort_b = set(cohort_a), set(cohort_b)
+
+    def winrate(match_ids: set) -> float | None:
+        wins = sum(1 for e in events if e.match_id in match_ids and e.event == "win")
+        finals = sum(1 for e in events if e.match_id in match_ids and e.event in ("win", "lose"))
+        return wins / finals if finals else None
+
+    return winrate(cohort_a), winrate(cohort_b)
